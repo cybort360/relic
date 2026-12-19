@@ -24,7 +24,14 @@ const prompt=await readFile(path.join(process.cwd(),"lib","openui-prompt.txt"),"
 const {image,sources,...evidence}=a;const safeRecord={...evidence,sources:sources.map(({id,title,institution})=>({id,title,institution}))};
 const completion=await gateway().chat.completions.create({model:model(),messages:[{role:"system",content:CURATOR_RULES+"\n"+prompt},{role:"user",content:JSON.stringify({artifact:safeRecord,lens,visitorIntent})}],stream:true},{signal:req.signal});
 const encoder=new TextEncoder();
-const body=new ReadableStream({async start(controller){let chars=0;try{for await(const chunk of completion){if(req.signal.aborted)break;const delta=chunk.choices[0]?.delta?.content;if(delta){chars+=delta.length;if(chars>30000)throw new Error("Output too large");controller.enqueue(encoder.encode(delta))}}controller.close()}catch(e){controller.error(e)}},cancel(){completion.controller.abort()}});
+const text=async function*(){for await(const chunk of completion){const delta=chunk.choices[0]?.delta?.content;if(delta)yield delta}}();
+// The gateway can answer 200 and then refuse inside the stream, so wait for real content before replying.
+const first=await text.next();if(first.done)throw new Error("Empty exhibition");
+const body=new ReadableStream({async start(controller){let chars=0;try{for(let part:IteratorResult<string,void>=first;!part.done;part=await text.next()){if(req.signal.aborted)break;chars+=part.value.length;if(chars>30000)throw new Error("Output too large");controller.enqueue(encoder.encode(part.value))}controller.close()}catch(e){controller.error(e)}},cancel(){completion.controller.abort()}});
 return new Response(body,{headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store","X-Relic-Mode":"live"}});
-}catch(e){console.error("Curator gateway request failed",e instanceof Error?e.name:"unknown");return Response.json({error:"Live curator unavailable. Check the gateway configuration or use the sample exhibition."},{status:502})}
+}catch(e){console.error("Curator gateway request failed",e instanceof Error?e.name:"unknown");
+const {status,code,type}=(e??{}) as {status?:number;code?:string;type?:string};
+if(type==="promotion_blocked")return Response.json({error:"Today's live exhibitions are used up. View the sample for now; live ones return after midnight UTC."},{status:429});
+if(status===429||code==="429")return Response.json({error:"Curator is busy. Try again in a minute or view the sample."},{status:429,headers:{"Retry-After":"60"}});
+return Response.json({error:"Live curator unavailable. Check the gateway configuration or use the sample exhibition."},{status:502})}
 }

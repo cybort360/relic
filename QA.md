@@ -4,7 +4,7 @@
 
 - Production Next.js build: PASS.
 - TypeScript check: PASS.
-- Automated unit and API tests: 35 passed, 0 failed.
+- Automated unit and API tests: 36 passed, 0 failed.
   - archival record schema and evidence references
   - different lenses and intent produce different sample layouts
   - artifact-specific composition
