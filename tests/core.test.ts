@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {artifactSchema,artifacts,isSafeImage,validatePersonalArtifact} from "../lib/artifacts";
+import {demoProgram} from "../lib/curator";
+import {relicLibrary} from "../components/openui";
+import {createParser} from "@openuidev/react-lang";
+test("archival records satisfy schema",()=>{for(const a of artifacts){assert(artifactSchema.safeParse(a).success);for(const f of a.facts)for(const id of f.sourceIds)assert(a.sources.some(s=>s.id===id));for(const h of a.hotspots)assert(a.facts.some(f=>f.id===h.factId));}});
+test("same artifact adapts to lens and intent",()=>{const a=artifacts[0];assert.notEqual(demoProgram(a,"Overview"),demoProgram(a,"Engineering"));assert.match(demoProgram(a,"Overview","show me the source"),/Timeline/);assert.match(demoProgram(a,"Overview","how was it made"),/MaterialGrid/);});
+test("different artefacts have different components",()=>{assert.match(demoProgram(artifacts[0],"Overview"),/MaterialGrid/);assert.match(demoProgram(artifacts[1],"Overview"),/Hotspots/);assert.match(demoProgram(artifacts[1],"Overview"),/Measurements/);});
+test("personal record cannot claim documented evidence",()=>{const a={...artifacts[0],id:"personal-fake",sources:[]};assert.equal(validatePersonalArtifact(a),null);assert(validatePersonalArtifact({...a,facts:[{id:"m",label:"Story",value:"My watch",description:"Owner's account",sourceIds:[],status:"reported"}]}));});
+test("image allowlist rejects active content and remote URLs",()=>{assert(isSafeImage("/artefacts/beetle.jpg"));assert(!isSafeImage("javascript:alert(1)"));assert(!isSafeImage("data:image/svg+xml;base64,aaaa"));assert(!isSafeImage("https://example.com/photo.jpg"));});
+test("generated prompt matches component definitions",()=>{const p=relicLibrary.prompt();for(const name of ["Exhibit","FactGrid","MaterialGrid","Hotspots","Timeline","Measurements","SourceDrawer"])assert(p.includes(name));});
+test("all sample programmes parse with the actual OpenUI schema",()=>{const parser=createParser(relicLibrary.toJSONSchema(),"Exhibit");for(const a of artifacts)for(const lens of ["Overview","Craftsmanship","Engineering","History","Provenance"]){const p=parser.parse(demoProgram(a,lens));assert(p.root);assert.equal(p.meta.errors.length,0);assert.equal(p.meta.incomplete,false);}});
