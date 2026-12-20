@@ -18,32 +18,34 @@ A student asks how a Benin royal head ended up in Cleveland. The answer exists, 
 - The daily free calls reset at 1:00 AM Lagos time. Each new exhibition uses one, so rehearse in sample mode.
 - The exhibition must say **Live AI curator**. Never record **Sample curator** and present it as live AI.
 - Generate the exhibitions once before the real take and check that the Benin answer shows the ownership timeline.
-  If the typed question gives a weaker screen, press **Provenance** instead and keep the same voiceover.
-- A live exhibition can take 12 to 18 seconds. Cut the wait in the edit and show "Wait shortened" on screen.
+  If the typed question gives a weaker screen, press **Provenance** instead and keep the same callouts.
+- A live exhibition takes a few seconds or more. Cut the wait in the edit and show "AI wait shortened" on screen.
 - Clear My Museum first, so the saved exhibition stands out.
-- Use a 1440 × 900 window, close other tabs, and record the voice separately if the room is noisy.
+- Use a 1440 × 900 window, and close other tabs.
 
-## The 60 seconds
+## The video (66 seconds)
 
-| Time | On screen | Voiceover |
+No voiceover. Quiet original music, with callouts on screen that point at each detail. All scenes use live AI.
+
+| Time | On screen | Callouts |
 | --- | --- | --- |
-| 0–7 | Scroll through the opening, from the beetle into the flight | Every object has a story. Most of the time, it's buried in a catalogue record. |
-| 7–16 | Search **Benin**, open the **Ancestral Commemorative Head**, type "How did this head get from Benin City to Cleveland?" | Say you're teaching the Benin Kingdom. A student asks: how did this head get from Benin City to Cleveland? |
-| 16–30 | The timeline lands. Move down it slowly: the palace, 1897, then 1938 | RELIC answers with an exhibition, not a paragraph. It once stood on a palace altar. It was brought to Europe after the siege of 1897. The museum bought it in 1938. |
-| 30–38 | Press **Save**, then open **Original records** and rest on the museum's name and link | The AI chooses what to show. The museum supplies the words, and you can check them. |
-| 38–48 | Open **Twelve seconds**, press **Relive the flight** | A different object gets a different screen. This flight lasted twelve seconds, so RELIC replays it in real time. |
-| 48–60 | Open **My Museum**, reopen the saved Benin exhibition, finish on the RELIC logo | Saved exhibitions are ready for your next lesson. RELIC, built with OpenUI. Every object deserves a museum. |
+| 0–7 | The opening, from the beetle into the flight | Every object has a story. |
+| 7–18 | Benin search results, open the **Ancestral Commemorative Head**, type "How did this head get from Benin City to Cleveland?" | Most stay buried in catalogue records. Teaching the Benin Kingdom? Ask what your students ask. |
+| 18–33 | The ownership timeline: the palace, 1897, then 1938 | RELIC answers with an exhibition. It stood in a royal palace. Brought to Europe after a siege. In 1938, a museum bought it. |
+| 33–42 | Press **Save**, then open the sources | Save it for your next lesson. The AI chooses what to show. The museum supplies the words. |
+| 42–56 | **Twelve seconds**, press **Relive the flight** | A different object gets a different screen. The first flight lasted twelve seconds. So RELIC replays it in real time. |
+| 56–66 | **My Museum**, reopen the Benin exhibition, RELIC logo | Your exhibitions, ready when you are. Every object deserves a museum. |
 
 The teacher is an example. Don't say or imply that a school already uses RELIC.
 
-**Why each part is there:** 7–30 shows usefulness, 16–48 shows interface fit, and the opening and labels show polish.
+**Why each part is there:** 7–33 shows usefulness, 18–56 shows interface fit, and the opening and labels show polish.
 Those three points are scored equally.
 
 ### Where the Benin lines come from
 
 All from the museum's record, https://clevelandart.org/art/1938.6:
 
-- Palace altar: "this head sat on an ancestral altar in the Ọba's palace".
+- Royal palace: "this head sat on an ancestral altar in the Ọba's palace".
 - 1897: "Brought to Europe following the Siege of Benin".
 - 1938: sold by Louis Carré, Paris, to the museum on January 17, 1938.
 

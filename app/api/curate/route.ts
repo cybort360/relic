@@ -22,7 +22,7 @@ try{
 const prompt=await readFile(path.join(process.cwd(),"lib","openui-prompt.txt"),"utf8");
 // Image bytes and source URLs are not sent: the model selects trusted evidence IDs.
 const {image,sources,...evidence}=a;const safeRecord={...evidence,sources:sources.map(({id,title,institution})=>({id,title,institution}))};
-const completion=await gateway().chat.completions.create({model:model(),messages:[{role:"system",content:CURATOR_RULES+"\n"+prompt},{role:"user",content:JSON.stringify({artifact:safeRecord,lens,visitorIntent})}],stream:true},{signal:req.signal});
+const completion=await gateway().chat.completions.create({model:model(),reasoning_effort:"low",messages:[{role:"system",content:CURATOR_RULES+"\n"+prompt},{role:"user",content:JSON.stringify({artifact:safeRecord,lens,visitorIntent})}],stream:true},{signal:req.signal});
 const encoder=new TextEncoder();
 const text=async function*(){for await(const chunk of completion){const delta=chunk.choices[0]?.delta?.content;if(delta)yield delta}}();
 // The gateway can answer 200 and then refuse inside the stream, so wait for real content before replying.

@@ -50,6 +50,9 @@ Museum search, real service: eight searches took about 2-4 seconds. Five exhibit
 objects (a Benin commemorative head, Van Gogh's Adeline Ravoux, a Yoruba diviner's necklace) all
 rendered with known evidence IDs, in about 12-18 seconds.
 
+Exhibitions now use low reasoning effort too. Five requests on four objects, run both ways: 4.4-5.6 seconds
+against 12.2-17.9. All ten rendered with only known evidence IDs, and the layouts were of similar quality.
+
 ## Important unverified items
 
 Paid models and sustained rate limits have not been tested. Live layouts

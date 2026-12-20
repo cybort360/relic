@@ -8,7 +8,7 @@ record written for specialists. RELIC turns that record into a dated ownership t
 and a link to the source. Ask how it was made and the screen changes to fit.
 
 The AI curator chooses and orders real museum components using OpenUI Lang. It does not write arbitrary HTML
-or the facts on screen. Built for Burn The Chat, Application track. [DEMO.md](DEMO.md) has the 60-second walkthrough.
+or the facts on screen. Built for Burn The Chat, Application track. [DEMO.md](DEMO.md) has the video walkthrough.
 
 ## Run locally
 
